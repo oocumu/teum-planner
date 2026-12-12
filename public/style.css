@@ -89,3 +89,19 @@ button {
   .card { grid-template-columns: 1fr auto; }
   .time { grid-column: 1 / -1; }
 }
+
+#review { display: grid; gap: 8px; margin-bottom: 24px; }
+#rows { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: 2fr 1fr 2fr 0.8fr 1fr; gap: 6px; }
+.row.head { color: var(--muted); font-size: 13px; }
+.row input, .row select {
+  min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: inherit; font: inherit; font-size: 14px;
+}
+#place { justify-self: end; }
+.notice { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--event); font-size: 13px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr 1fr; }
+  .row.head { display: none; }
+  .row input[name="title"] { grid-column: 1 / -1; }
+}

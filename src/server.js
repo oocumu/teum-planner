@@ -19,7 +19,7 @@ const MIME = {
 
 function resolveStatic(urlPath) {
   const safe = normalizePath(decodeURIComponent(urlPath)).replace(/^([/\\]|\.\.)+/, '');
-  if (safe.startsWith('lib') && (safe.endsWith('parser.js') || safe.endsWith('scheduler.js'))) {
+  if (safe.startsWith('lib') && ['parser.js', 'scheduler.js', 'edits.js'].some((f) => safe.endsWith(f))) {
     return join(ROOT, 'src', safe.slice(4));
   }
   return join(ROOT, 'public', safe || 'index.html');
@@ -42,6 +42,10 @@ function send(res, status, data, type = MIME['.json']) {
 export const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
+    if (req.method === 'POST' && url.pathname === '/api/parse') {
+      const { text = '' } = await readBody(req);
+      return send(res, 200, await extractTasks(String(text).slice(0, 2000)));
+    }
     if (req.method === 'POST' && url.pathname === '/api/plan') {
       const { text = '' } = await readBody(req);
       const { source, tasks } = await extractTasks(text);

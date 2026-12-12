@@ -17,8 +17,15 @@
       <button type="submit">정리하기</button>
     </form>
     <p id="status" role="status"></p>
+    <section id="review" hidden>
+      <p id="notice" class="notice" hidden>AI 분석: 입력 문장이 Google Gemini API로 전송되며, 무료 티어 입력은 Google 제품 개선에 사용될 수 있습니다. 이름·장소 같은 민감한 내용은 빼고 적어 주세요.</p>
+      <div class="row head" aria-hidden="true"><span>제목</span><span>종류</span><span>시작/마감</span><span>분</span><span>우선</span></div>
+      <div id="rows"></div>
+      <button type="button" id="place">배치하기</button>
+    </section>
     <section id="result"></section>
   </main>
+  <script src="config.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

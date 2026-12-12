@@ -10,7 +10,7 @@ const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 await rm(dist, { recursive: true, force: true });
 await cp(join(root, 'public'), dist, { recursive: true });
 await mkdir(join(dist, 'lib'), { recursive: true });
-for (const file of ['parser.js', 'scheduler.js']) {
+for (const file of ['parser.js', 'scheduler.js', 'edits.js']) {
   await cp(join(root, 'src', file), join(dist, 'lib', file));
 }
 for (const dir of ['dashboard', 'metrics']) {

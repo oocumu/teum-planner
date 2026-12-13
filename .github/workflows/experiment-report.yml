@@ -1,0 +1,65 @@
+name: Experiment Report
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node experiments/run-personas.js > persona-runs.txt
+      - run: node experiments/analyze.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiment-data
+          path: |
+            experiments/data/
+            experiments/results/
+            docs/experiments/onboarding-examples-report.md
+      - name: 리포트 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/experiments/onboarding-examples-report.md experiments/results
+          git commit -m "docs(experiment): 주간 실험 리포트 갱신" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${{ github.event.repository.default_branch }}" && git push && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: 주간 리포트 이슈
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const report = fs.readFileSync('docs/experiments/onboarding-examples-report.md', 'utf8');
+            const total = report.split('### 1주차')[0].split('## 결과')[1].trim();
+            const verdict = report.split('## 판정')[1].trim();
+            const date = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, labels: 'experiment', state: 'open' });
+            const backlog = open.filter((i) => !i.title.startsWith('[실험 주간 리포트]')).map((i) => `- #${i.number} ${i.title}`).join('\n') || '- 없음';
+            await github.rest.issues.create({
+              owner, repo,
+              title: `[실험 주간 리포트] ${date}`,
+              labels: ['experiment'],
+              body: [
+                '## onboarding_examples', '', total, '', '## 판정', '', verdict, '',
+                '## 진행 중인 실험 백로그', '', backlog, '',
+                `실행 기록: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
+              ].join('\n'),
+            });

@@ -1,0 +1,1411 @@
+[
+  {
+    "persona": "p01",
+    "env": "production",
+    "input": "내일 3시 팀플 회의, 금요일까지 OSS 과제 2시간, 운동 좀 해야 함",
+    "parsed": [
+      {
+        "title": "팀플 회의",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "OSS 과제",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "운동",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 3,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 OSS 과제",
+      "12. 14. (월) 11:00 운동",
+      "12. 15. (화) 15:00 팀플 회의"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p01",
+    "env": "production",
+    "input": "오늘까지 보고서, 꼭 은행 가기",
+    "parsed": [
+      {
+        "title": "보고서",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "은행 가기",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 1,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 은행 가기",
+      "12. 14. (월) 10:00 보고서"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p01",
+    "env": "production",
+    "input": "월수금 9시 수업",
+    "parsed": [
+      {
+        "title": "수업",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 수업"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p01",
+    "env": "preview",
+    "input": "내일 3시 팀플 회의, 금요일까지 OSS 과제 2시간, 운동 좀 해야 함",
+    "parsed": [
+      {
+        "title": "팀플 회의",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "OSS 과제",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "운동",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 3,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 OSS 과제",
+      "12. 14. (월) 11:00 운동",
+      "12. 15. (화) 15:00 팀플 회의"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p01",
+    "env": "preview",
+    "input": "오늘까지 보고서, 꼭 은행 가기",
+    "parsed": [
+      {
+        "title": "보고서",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "은행 가기",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 1,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 은행 가기",
+      "12. 14. (월) 10:00 보고서"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p01",
+    "env": "preview",
+    "input": "월수금 9시 수업",
+    "parsed": [
+      {
+        "title": "수업",
+        "type": "habit",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            1,
+            3,
+            5
+          ],
+          "time": "09:00"
+        }
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 수업",
+      "12. 16. (수) 09:00 수업",
+      "12. 18. (금) 09:00 수업"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p02",
+    "env": "production",
+    "input": "오늘 2시~3시 스프린트 회의, 4시부터 5시 반까지 코드 리뷰",
+    "parsed": [
+      {
+        "title": "스프린트 회의",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "코드 리뷰",
+        "type": "event",
+        "durationMin": 90,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 14:00 스프린트 회의",
+      "12. 14. (월) 16:00 코드 리뷰"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p02",
+    "env": "production",
+    "input": "내일 오전 10시 1on1, 배포 체크리스트 정리 1시간",
+    "parsed": [
+      {
+        "title": "1on1",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "배포 체크리스트 정리",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 배포 체크리스트 정리",
+      "12. 15. (화) 10:00 1on1"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p02",
+    "env": "production",
+    "input": "평일 저녁 8시 헬스",
+    "parsed": [
+      {
+        "title": "헬스",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 20:00 헬스"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p02",
+    "env": "preview",
+    "input": "오늘 2시~3시 스프린트 회의, 4시부터 5시 반까지 코드 리뷰",
+    "parsed": [
+      {
+        "title": "스프린트 회의",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "코드 리뷰",
+        "type": "event",
+        "durationMin": 90,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 14:00 스프린트 회의",
+      "12. 14. (월) 16:00 코드 리뷰"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p02",
+    "env": "preview",
+    "input": "내일 오전 10시 1on1, 배포 체크리스트 정리 1시간",
+    "parsed": [
+      {
+        "title": "1on1",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "배포 체크리스트 정리",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 배포 체크리스트 정리",
+      "12. 15. (화) 10:00 1on1"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p02",
+    "env": "preview",
+    "input": "평일 저녁 8시 헬스",
+    "parsed": [
+      {
+        "title": "헬스",
+        "type": "habit",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "time": "20:00"
+        }
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 20:00 헬스",
+      "12. 15. (화) 20:00 헬스",
+      "12. 16. (수) 20:00 헬스",
+      "12. 17. (목) 20:00 헬스",
+      "12. 18. (금) 20:00 헬스"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p03",
+    "env": "production",
+    "input": "새벽 6시 출근, 오후 3시 퇴근하고 장보기",
+    "parsed": [
+      {
+        "title": "출근",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "퇴근하고 장보기",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 06:00 출근",
+      "12. 14. (월) 15:00 퇴근하고 장보기"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p03",
+    "env": "production",
+    "input": "내일 밤 10시 나이트 근무",
+    "parsed": [
+      {
+        "title": "나이트 근무",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 15. (화) 22:00 나이트 근무"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p03",
+    "env": "production",
+    "input": "모레 오전 11시 치과 예약",
+    "parsed": [
+      {
+        "title": "치과 예약",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 16. (수) 11:00 치과 예약"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p03",
+    "env": "preview",
+    "input": "새벽 6시 출근, 오후 3시 퇴근하고 장보기",
+    "parsed": [
+      {
+        "title": "출근",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "퇴근하고 장보기",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 06:00 출근",
+      "12. 14. (월) 15:00 퇴근하고 장보기"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p03",
+    "env": "preview",
+    "input": "내일 밤 10시 나이트 근무",
+    "parsed": [
+      {
+        "title": "나이트 근무",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 15. (화) 22:00 나이트 근무"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p03",
+    "env": "preview",
+    "input": "모레 오전 11시 치과 예약",
+    "parsed": [
+      {
+        "title": "치과 예약",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 16. (수) 11:00 치과 예약"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p04",
+    "env": "production",
+    "input": "매일 행정법 3시간, 매일 영어 단어 30분",
+    "parsed": [
+      {
+        "title": "행정법",
+        "type": "todo",
+        "durationMin": 180,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "영어 단어",
+        "type": "todo",
+        "durationMin": 30,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 행정법",
+      "12. 14. (월) 12:00 영어 단어"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p04",
+    "env": "production",
+    "input": "주말 모의고사 2시간",
+    "parsed": [
+      {
+        "title": "모의고사",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 모의고사"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p04",
+    "env": "production",
+    "input": "평일 오전 9시 독서실",
+    "parsed": [
+      {
+        "title": "독서실",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 독서실"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p04",
+    "env": "preview",
+    "input": "매일 행정법 3시간, 매일 영어 단어 30분",
+    "parsed": [
+      {
+        "title": "행정법",
+        "type": "habit",
+        "durationMin": 180,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "time": null
+        }
+      },
+      {
+        "title": "영어 단어",
+        "type": "habit",
+        "durationMin": 30,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "time": null
+        }
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 행정법",
+      "12. 14. (월) 12:00 영어 단어",
+      "12. 15. (화) 09:00 행정법",
+      "12. 15. (화) 12:00 영어 단어",
+      "12. 16. (수) 09:00 행정법",
+      "12. 16. (수) 12:00 영어 단어",
+      "12. 17. (목) 09:00 행정법",
+      "12. 17. (목) 12:00 영어 단어",
+      "12. 18. (금) 09:00 행정법",
+      "12. 18. (금) 12:00 영어 단어",
+      "12. 19. (토) 09:00 행정법",
+      "12. 19. (토) 12:00 영어 단어",
+      "12. 20. (일) 09:00 행정법",
+      "12. 20. (일) 12:00 영어 단어"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p04",
+    "env": "preview",
+    "input": "주말 모의고사 2시간",
+    "parsed": [
+      {
+        "title": "모의고사",
+        "type": "habit",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            0,
+            6
+          ],
+          "time": null
+        }
+      }
+    ],
+    "placed": [
+      "12. 19. (토) 09:00 모의고사",
+      "12. 20. (일) 09:00 모의고사"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p04",
+    "env": "preview",
+    "input": "평일 오전 9시 독서실",
+    "parsed": [
+      {
+        "title": "독서실",
+        "type": "habit",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "time": "09:00"
+        }
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 독서실",
+      "12. 15. (화) 09:00 독서실",
+      "12. 16. (수) 09:00 독서실",
+      "12. 17. (목) 09:00 독서실",
+      "12. 18. (금) 09:00 독서실"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p05",
+    "env": "production",
+    "input": "오늘 저녁 6시 아이 학원 픽업, 장보기, 빨래, 가정통신문 확인",
+    "parsed": [
+      {
+        "title": "아이 학원 픽업",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "장보기",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "빨래",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "가정통신문 확인",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 장보기",
+      "12. 14. (월) 10:00 빨래",
+      "12. 14. (월) 11:00 가정통신문 확인",
+      "12. 14. (월) 18:00 아이 학원 픽업"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p05",
+    "env": "production",
+    "input": "내일까지 회사 보고서, 금요일 7시 부부 모임",
+    "parsed": [
+      {
+        "title": "회사 보고서",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "부부 모임",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 회사 보고서",
+      "12. 18. (금) 19:00 부부 모임"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p05",
+    "env": "production",
+    "input": "주말 대청소",
+    "parsed": [
+      {
+        "title": "대청소",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 대청소"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p05",
+    "env": "preview",
+    "input": "오늘 저녁 6시 아이 학원 픽업, 장보기, 빨래, 가정통신문 확인",
+    "parsed": [
+      {
+        "title": "아이 학원 픽업",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "장보기",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "빨래",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "가정통신문 확인",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 장보기",
+      "12. 14. (월) 10:00 빨래",
+      "12. 14. (월) 11:00 가정통신문 확인",
+      "12. 14. (월) 18:00 아이 학원 픽업"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p05",
+    "env": "preview",
+    "input": "내일까지 회사 보고서, 금요일 7시 부부 모임",
+    "parsed": [
+      {
+        "title": "회사 보고서",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "부부 모임",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 회사 보고서",
+      "12. 18. (금) 19:00 부부 모임"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p05",
+    "env": "preview",
+    "input": "주말 대청소",
+    "parsed": [
+      {
+        "title": "대청소",
+        "type": "habit",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            0,
+            6
+          ],
+          "time": null
+        }
+      }
+    ],
+    "placed": [
+      "12. 19. (토) 09:00 대청소",
+      "12. 20. (일) 09:00 대청소"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p06",
+    "env": "production",
+    "input": "수요일까지 로고 시안 3시간, 금요일까지 배너 2시간",
+    "parsed": [
+      {
+        "title": "로고 시안",
+        "type": "todo",
+        "durationMin": 180,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "배너",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 로고 시안",
+      "12. 14. (월) 12:00 배너"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p06",
+    "env": "production",
+    "input": "천천히 포트폴리오 정리",
+    "parsed": [
+      {
+        "title": "포트폴리오 정리",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 3,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 포트폴리오 정리"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p06",
+    "env": "production",
+    "input": "다음주 월요일까지 견적서",
+    "parsed": [
+      {
+        "title": "견적서",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 견적서"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p06",
+    "env": "preview",
+    "input": "수요일까지 로고 시안 3시간, 금요일까지 배너 2시간",
+    "parsed": [
+      {
+        "title": "로고 시안",
+        "type": "todo",
+        "durationMin": 180,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "배너",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 로고 시안",
+      "12. 14. (월) 12:00 배너"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p06",
+    "env": "preview",
+    "input": "천천히 포트폴리오 정리",
+    "parsed": [
+      {
+        "title": "포트폴리오 정리",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 3,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 포트폴리오 정리"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p06",
+    "env": "preview",
+    "input": "다음주 월요일까지 견적서",
+    "parsed": [
+      {
+        "title": "견적서",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 견적서"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p07",
+    "env": "production",
+    "input": "오늘 오후 1시 실험 세팅 2시간, 논문 리딩 1.5시간",
+    "parsed": [
+      {
+        "title": "실험 세팅",
+        "type": "event",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "논문 리딩",
+        "type": "todo",
+        "durationMin": 90,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 논문 리딩",
+      "12. 14. (월) 13:00 실험 세팅"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p07",
+    "env": "production",
+    "input": "매주 목요일 랩미팅",
+    "parsed": [
+      {
+        "title": "랩미팅",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 랩미팅"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p07",
+    "env": "production",
+    "input": "토요일까지 학회 초록 제출",
+    "parsed": [
+      {
+        "title": "학회 초록 제출",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 학회 초록 제출"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p07",
+    "env": "preview",
+    "input": "오늘 오후 1시 실험 세팅 2시간, 논문 리딩 1.5시간",
+    "parsed": [
+      {
+        "title": "실험 세팅",
+        "type": "event",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "논문 리딩",
+        "type": "todo",
+        "durationMin": 90,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 논문 리딩",
+      "12. 14. (월) 13:00 실험 세팅"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p07",
+    "env": "preview",
+    "input": "매주 목요일 랩미팅",
+    "parsed": [
+      {
+        "title": "랩미팅",
+        "type": "habit",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            4
+          ],
+          "time": null
+        }
+      }
+    ],
+    "placed": [
+      "12. 17. (목) 09:00 랩미팅"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p07",
+    "env": "preview",
+    "input": "토요일까지 학회 초록 제출",
+    "parsed": [
+      {
+        "title": "학회 초록 제출",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 학회 초록 제출"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p08",
+    "env": "production",
+    "input": "과제",
+    "parsed": [
+      {
+        "title": "과제",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 과제"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p08",
+    "env": "production",
+    "input": "내일 동아리",
+    "parsed": [
+      {
+        "title": "동아리",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 동아리"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p08",
+    "env": "production",
+    "input": "시험 공부 해야 하는데",
+    "parsed": [
+      {
+        "title": "시험 공부 해야 하는데",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 시험 공부 해야 하는데"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p08",
+    "env": "preview",
+    "input": "과제",
+    "parsed": [
+      {
+        "title": "과제",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 과제"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p08",
+    "env": "preview",
+    "input": "내일 동아리",
+    "parsed": [
+      {
+        "title": "동아리",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 동아리"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p08",
+    "env": "preview",
+    "input": "시험 공부 해야 하는데",
+    "parsed": [
+      {
+        "title": "시험 공부 해야 하는데",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 시험 공부 해야 하는데"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p09",
+    "env": "production",
+    "input": "다음주 화요일 오전 10시에 병원 가야 해",
+    "parsed": [
+      {
+        "title": "에 병원 가야 해",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 22. (화) 10:00 에 병원 가야 해"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p09",
+    "env": "production",
+    "input": "목요일 점심에 동창회 모임",
+    "parsed": [
+      {
+        "title": "점심에 동창회 모임",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 점심에 동창회 모임"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p09",
+    "env": "production",
+    "input": "매일 아침 산책 1시간",
+    "parsed": [
+      {
+        "title": "아침 산책",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 아침 산책"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p09",
+    "env": "preview",
+    "input": "다음주 화요일 오전 10시에 병원 가야 해",
+    "parsed": [
+      {
+        "title": "에 병원 가야 해",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 22. (화) 10:00 에 병원 가야 해"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p09",
+    "env": "preview",
+    "input": "목요일 점심에 동창회 모임",
+    "parsed": [
+      {
+        "title": "점심에 동창회 모임",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 점심에 동창회 모임"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p09",
+    "env": "preview",
+    "input": "매일 아침 산책 1시간",
+    "parsed": [
+      {
+        "title": "아침 산책",
+        "type": "habit",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "time": null
+        }
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 아침 산책",
+      "12. 15. (화) 09:00 아침 산책",
+      "12. 16. (수) 09:00 아침 산책",
+      "12. 17. (목) 09:00 아침 산책",
+      "12. 18. (금) 09:00 아침 산책",
+      "12. 19. (토) 09:00 아침 산책",
+      "12. 20. (일) 09:00 아침 산책"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p10",
+    "env": "production",
+    "input": "tmr 3pm 면접",
+    "parsed": [
+      {
+        "title": "tmr 3pm 면접",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 tmr 3pm 면접"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p10",
+    "env": "production",
+    "input": "오늘 밤 10시 알바, 자소서 2시간",
+    "parsed": [
+      {
+        "title": "알바",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "자소서",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 자소서",
+      "12. 14. (월) 22:00 알바"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p10",
+    "env": "production",
+    "input": "내일 오후 2시 반 스터디",
+    "parsed": [
+      {
+        "title": "스터디",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 15. (화) 14:30 스터디"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p10",
+    "env": "preview",
+    "input": "tmr 3pm 면접",
+    "parsed": [
+      {
+        "title": "tmr 3pm 면접",
+        "type": "todo",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 tmr 3pm 면접"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p10",
+    "env": "preview",
+    "input": "오늘 밤 10시 알바, 자소서 2시간",
+    "parsed": [
+      {
+        "title": "알바",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      },
+      {
+        "title": "자소서",
+        "type": "todo",
+        "durationMin": 120,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 14. (월) 09:00 자소서",
+      "12. 14. (월) 22:00 알바"
+    ],
+    "unplaced": []
+  },
+  {
+    "persona": "p10",
+    "env": "preview",
+    "input": "내일 오후 2시 반 스터디",
+    "parsed": [
+      {
+        "title": "스터디",
+        "type": "event",
+        "durationMin": 60,
+        "priority": 2,
+        "repeat": null
+      }
+    ],
+    "placed": [
+      "12. 15. (화) 14:30 스터디"
+    ],
+    "unplaced": []
+  }
+]

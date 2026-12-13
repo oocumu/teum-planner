@@ -1,6 +1,11 @@
 {
   "flag": "break_buffer",
-  "stages": [1, 10, 50, 100],
+  "stages": [
+    1,
+    10,
+    50,
+    100
+  ],
   "current": 0,
   "healthCheck": {
     "requests": 500,

@@ -29,7 +29,6 @@ class HttpError extends Error {
 
 function resolveStatic(urlPath) {
   const safe = normalizePath(decodeURIComponent(urlPath)).replace(/^([/\\]|\.\.)+/, '');
-  if (safe === 'flags.json') return join(ROOT, 'config', 'flags.json');
   const lib = safe.match(/^lib[/\\]([\w.-]+)$/);
   if (lib && LIB_FILES.has(lib[1])) return join(ROOT, 'src', lib[1]);
   return join(ROOT, 'public', safe || 'index.html');
@@ -70,6 +69,8 @@ const routes = {
     env: process.env.APP_ENV || 'development',
     uptimeSec: Math.round((Date.now() - STARTED) / 1000),
   }),
+
+  'GET /flags.json': async () => ({ ...loadConfig(), env: process.env.APP_ENV || 'development' }),
 
   'POST /api/plan': async (req) => {
     const body = await readBody(req);

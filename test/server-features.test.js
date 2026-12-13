@@ -66,3 +66,13 @@ test('flagContext와 설정 로딩', () => {
   const config = loadConfig();
   assert.equal(config.flags[config.rollout.flag].rollout, config.rollout.current);
 });
+
+test('ROLLOUT_PERCENT 환경 변수로 롤아웃 비율을 덮어쓴다', () => {
+  process.env.ROLLOUT_PERCENT = '50';
+  try {
+    const config = loadConfig();
+    assert.equal(config.flags[config.rollout.flag].rollout, 50);
+  } finally {
+    delete process.env.ROLLOUT_PERCENT;
+  }
+});

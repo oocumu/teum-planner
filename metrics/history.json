@@ -1,6 +1,6 @@
 {
   "repository": "oocumu/teum-planner",
-  "updated_at": "2026-12-13T14:07:57.074359+00:00",
+  "updated_at": "2026-12-13T14:19:30.917658+00:00",
   "weeks": [
     {
       "deployments": 0,
@@ -228,15 +228,15 @@
       "partial": false
     },
     {
-      "deployments": 4,
-      "deploy_attempts": 5,
+      "deployments": 5,
+      "deploy_attempts": 6,
       "failed_deployments": 1,
-      "deployments_per_week": 4.0,
-      "lead_time_hours": 0.06,
-      "lead_time_samples": 23,
-      "mttr_hours": null,
-      "recovery_samples": 0,
-      "change_failure_rate": 20.0,
+      "deployments_per_week": 5.0,
+      "lead_time_hours": 0.08,
+      "lead_time_samples": 32,
+      "mttr_hours": 0.21,
+      "recovery_samples": 1,
+      "change_failure_rate": 16.7,
       "week": "2026-W50",
       "start": "2026-12-07",
       "end": "2026-12-13",

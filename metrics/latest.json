@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T14:07:57.074359+00:00",
+  "generated_at": "2026-12-13T14:19:30.917658+00:00",
   "repository": "oocumu/teum-planner",
   "demo": false,
-  "run_url": "https://github.com/oocumu/teum-planner/actions/runs/49119386438",
+  "run_url": "https://github.com/oocumu/teum-planner/actions/runs/49120619856",
   "config": {
     "repo": "oocumu/teum-planner",
     "deploy_workflow": "ci.yml",
@@ -11,15 +11,15 @@
     "history_weeks": 8
   },
   "current_week": {
-    "deployments": 4,
-    "deploy_attempts": 5,
+    "deployments": 5,
+    "deploy_attempts": 6,
     "failed_deployments": 1,
-    "deployments_per_week": 4.0,
-    "lead_time_hours": 0.06,
-    "lead_time_samples": 23,
-    "mttr_hours": null,
-    "recovery_samples": 0,
-    "change_failure_rate": 20.0,
+    "deployments_per_week": 5.0,
+    "lead_time_hours": 0.08,
+    "lead_time_samples": 32,
+    "mttr_hours": 0.21,
+    "recovery_samples": 1,
+    "change_failure_rate": 16.7,
     "week": "2026-W50",
     "start": "2026-12-07",
     "end": "2026-12-13",
@@ -41,32 +41,41 @@
     "partial": false
   },
   "summary": {
-    "deployments": 8,
-    "deploy_attempts": 9,
+    "deployments": 9,
+    "deploy_attempts": 10,
     "failed_deployments": 1,
-    "deployments_per_week": 1.0,
+    "deployments_per_week": 1.13,
     "lead_time_hours": 0.05,
-    "lead_time_samples": 36,
-    "mttr_hours": null,
-    "recovery_samples": 0,
-    "change_failure_rate": 11.1,
+    "lead_time_samples": 45,
+    "mttr_hours": 0.21,
+    "recovery_samples": 1,
+    "change_failure_rate": 10.0,
     "grades": {
       "deployments_per_week": "🔵 High",
       "lead_time_hours": "🟢 Elite",
-      "mttr_hours": "—",
+      "mttr_hours": "🟢 Elite",
       "change_failure_rate": "🟢 Elite"
     }
   },
-  "open_failure_since": "2026-12-13T14:06:28+00:00",
+  "open_failure_since": null,
   "definitions": {
     "deployment_frequency": "집계 기간 동안 성공한 배포 워크플로우 실행 수 (주당 평균)",
     "lead_time": "커밋 작성 시각 → 그 커밋이 포함된 첫 성공 배포 완료 시각 (중앙값)",
     "mttr": "배포 실패 → 다음 성공 배포까지 걸린 시간 + incident 이슈 생성→종료 시간 (평균)",
     "change_failure_rate": "실패한 배포 실행 수 ÷ 전체 배포 시도 수 (cancelled/skipped 제외)"
   },
-  "run_number": "56",
+  "run_number": "57",
   "dashboard_url": "https://oocumu.github.io/teum-planner/dashboard/",
   "recent_deploys": [
+    {
+      "number": 47,
+      "conclusion": "success",
+      "sha": "c75b1b7cd1ce7f0f6df90fb65a4000be5471f4f4",
+      "title": "docs: 10주차 Render 배포 결과와 라이브 URL 추가 (#37)",
+      "event": "push",
+      "url": "https://github.com/oocumu/teum-planner/actions/runs/49120594070",
+      "finished": "2026-12-13T14:18:54+00:00"
+    },
     {
       "number": 44,
       "conclusion": "failure",
@@ -151,6 +160,13 @@
   ],
   "artifacts": [
     {
+      "name": "dora-metrics-56",
+      "size": 162984,
+      "created": "2026-12-13T14:08:06+00:00",
+      "expired": false,
+      "url": "https://github.com/oocumu/teum-planner/actions/runs/49119386438"
+    },
+    {
       "name": "dora-metrics-55",
       "size": 163034,
       "created": "2026-12-13T14:07:12+00:00",
@@ -198,13 +214,6 @@
       "created": "2026-12-13T14:01:40+00:00",
       "expired": false,
       "url": "https://github.com/oocumu/teum-planner/actions/runs/49118717196"
-    },
-    {
-      "name": "dora-metrics-35",
-      "size": 154143,
-      "created": "2026-12-13T14:00:48+00:00",
-      "expired": false,
-      "url": "https://github.com/oocumu/teum-planner/actions/runs/49118628841"
     }
   ]
 }

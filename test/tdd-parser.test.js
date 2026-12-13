@@ -40,3 +40,8 @@ test('반복 표현은 habit 일정이 된다', () => {
 test('habit 옵션을 끄면 반복 표현을 할 일로 처리한다', () => {
   assert.equal(parseItem('매일 운동', NOW, { habit: false }).type, 'todo');
 });
+
+test('제목 앞의 조사와 끝의 어미를 지운다', () => {
+  assert.equal(parseItem('다음주 화요일 오전 10시에 병원 가야 해', NOW).title, '병원');
+  assert.equal(parseItem('시험 공부 해야 하는데', NOW).title, '시험 공부');
+});

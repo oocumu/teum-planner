@@ -6,7 +6,7 @@
     50,
     100
   ],
-  "current": 0,
+  "current": 100,
   "healthCheck": {
     "requests": 500,
     "maxErrorRate": 2,

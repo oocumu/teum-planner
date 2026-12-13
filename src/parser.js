@@ -26,7 +26,8 @@ const TIME_RE = new RegExp(`(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?!간)(?:\\s*(\\
 const RANGE_RE = new RegExp(
   `(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?:\\s*(반))?\\s*(?:~|-|부터)\\s*(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?:\\s*(반))?(?:\\s*까지)?`,
 );
-const DURATION_RE = /(\d+(?:\.\d+)?)\s*시간(?:\s*동안)?|(\d+)\s*분\s*동안/;
+const DURATION_RE = /(\d+(?:\.\d+)?)\s*시간(?:\s*동안)?|(?<!시\s*)(?<!\d)(\d+)\s*분(?:\s*동안)?/;
+const HABIT_RE = /(매일|평일|주말|매주\s*([일월화수목금토])요일|(?<![가-힣])([일월화수목금토]{2,7})(?=\s|마다|$))(마다)?/;
 const DEADLINE_RE = /까지/;
 const HIGH_RE = /급함|급하게|중요|꼭|반드시/;
 const LOW_RE = /여유|천천히|좀|시간\s*나면/;
@@ -74,6 +75,18 @@ function resolveRange(text) {
   return { h: sh, min: start % 60, durationMin: end - start };
 }
 
+function resolveRepeat(text) {
+  const match = text.match(HABIT_RE);
+  if (!match) return null;
+  let days;
+  if (match[1] === '매일') days = [0, 1, 2, 3, 4, 5, 6];
+  else if (match[1] === '평일') days = [1, 2, 3, 4, 5];
+  else if (match[1] === '주말') days = [0, 6];
+  else if (match[2]) days = [WEEKDAYS.indexOf(match[2])];
+  else days = [...new Set([...match[3]].map((c) => WEEKDAYS.indexOf(c)))].sort((a, b) => a - b);
+  return { days };
+}
+
 function resolveDuration(text) {
   const match = text.match(DURATION_RE);
   if (!match) return null;
@@ -82,6 +95,7 @@ function resolveDuration(text) {
 
 function cleanTitle(text) {
   let title = text
+    .replace(HABIT_RE, ' ')
     .replace(RANGE_RE, ' ')
     .replace(DAY_RE, ' ')
     .replace(TIME_RE, ' ')
@@ -99,7 +113,8 @@ function cleanTitle(text) {
   return title || text.trim();
 }
 
-export function parseItem(text, now = Date.now()) {
+export function parseItem(text, now = Date.now(), options = {}) {
+  const { habit = true } = options;
   const day = resolveDay(text, now);
   const range = resolveRange(text);
   const time = range ?? resolveTime(text);
@@ -114,7 +129,12 @@ export function parseItem(text, now = Date.now()) {
     priority,
   };
 
-  if (DEADLINE_RE.test(text) && !range) {
+  const repeat = habit ? resolveRepeat(text) : null;
+  if (repeat) {
+    const pad = (n) => String(n).padStart(2, '0');
+    task.type = 'habit';
+    task.repeat = { days: repeat.days, time: time ? `${pad(time.h)}:${pad(time.min)}` : null };
+  } else if (DEADLINE_RE.test(text) && !range) {
     const base = day ?? toKst(now);
     const at = time
       ? fromKst(base.y, base.m, base.d, time.h, time.min)
@@ -130,10 +150,10 @@ export function parseItem(text, now = Date.now()) {
   return task;
 }
 
-export function parse(text, now = Date.now()) {
+export function parse(text, now = Date.now(), options = {}) {
   return String(text)
     .split(/[,\n;]|그리고/)
     .map((s) => s.trim())
     .filter(Boolean)
-    .map((s) => parseItem(s, now));
+    .map((s) => parseItem(s, now, options));
 }

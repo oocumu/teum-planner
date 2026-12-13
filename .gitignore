@@ -4,3 +4,8 @@ _site/
 node_modules/
 dist/
 .env
+test-results/
+playwright-report/
+coverage/
+data/
+lcov.info

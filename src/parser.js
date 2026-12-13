@@ -47,13 +47,18 @@ function resolveDay(text, now) {
   return toKst(fromKst(k.y, k.m, k.d) + offset * DAY_MS);
 }
 
+function toHour(meridiem, hour) {
+  const h = Number(hour);
+  if (PM.includes(meridiem) && h < 12) return h + 12;
+  if (!meridiem && h >= 1 && h <= 7) return h + 12;
+  return h;
+}
+
 function resolveTime(text) {
   const match = text.match(TIME_RE);
   if (!match) return null;
-  let h = Number(match[2]);
+  const h = toHour(match[1], match[2]);
   const min = match[4] ? 30 : Number(match[3] ?? 0);
-  const pm = PM.includes(match[1]);
-  if ((pm && h < 12) || (!match[1] && h >= 1 && h <= 7)) h += 12;
   if (h > 23 || min > 59) return null;
   return { h, min };
 }
@@ -61,10 +66,8 @@ function resolveTime(text) {
 function resolveRange(text) {
   const match = text.match(RANGE_RE);
   if (!match) return null;
-  let sh = Number(match[2]);
-  if ((PM.includes(match[1]) && sh < 12) || (!match[1] && sh >= 1 && sh <= 7)) sh += 12;
-  let eh = Number(match[5]);
-  if (PM.includes(match[4]) && eh < 12) eh += 12;
+  const sh = toHour(match[1], match[2]);
+  const eh = match[4] ? toHour(match[4], match[5]) : Number(match[5]);
   const start = sh * 60 + (match[3] ? 30 : 0);
   let end = eh * 60 + (match[6] ? 30 : 0);
   while (end <= start) end += 12 * 60;

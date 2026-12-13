@@ -51,11 +51,13 @@ test('플래그에 따라 반복 일정과 휴식 버퍼가 바뀐다', async ()
 
 test('장애 주입 시 해당 플래그 사용자는 500을 받는다', async () => {
   process.env.FAULT_INJECTION = 'break_buffer';
+  process.env.ROLLOUT_PERCENT = '0';
   try {
     assert.equal((await post('/api/plan', { text: '과제', userId: 'tester-01' })).status, 500);
     assert.equal((await post('/api/plan', { text: '과제', userId: 'someone' })).status, 200);
   } finally {
     delete process.env.FAULT_INJECTION;
+    delete process.env.ROLLOUT_PERCENT;
   }
 });
 

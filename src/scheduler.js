@@ -29,6 +29,9 @@ function findSlot(busy, durMs, limit, opts, notBefore = 0) {
   return null;
 }
 
+const pad = (n) => String(n).padStart(2, '0');
+const dateKey = (k) => `${k.y}-${pad(k.m + 1)}-${pad(k.d)}`;
+
 function expandHabits(tasks, opts) {
   const k = toKst(opts.now);
   const out = [];
@@ -40,8 +43,7 @@ function expandHabits(tasks, opts) {
     for (let i = 0; i < opts.days; i++) {
       const day = toKst(fromKst(k.y, k.m, k.d + i));
       if (!task.repeat.days.includes(day.w)) continue;
-      const occurrence = `${day.y}-${String(day.m + 1).padStart(2, '0')}-${String(day.d).padStart(2, '0')}`;
-      const base = { ...task, habit: true, occurrence };
+      const base = { ...task, habit: true, occurrence: dateKey(day) };
       if (task.repeat.time) {
         const [h, min] = task.repeat.time.split(':').map(Number);
         const start = fromKst(day.y, day.m, day.d, h, min);

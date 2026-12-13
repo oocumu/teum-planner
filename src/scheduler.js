@@ -15,7 +15,8 @@ function overlaps(busy, start, end, gap = 0) {
 }
 
 function findSlot(busy, durMs, limit, opts, notBefore = 0) {
-  const { now, days, dayStart, dayEnd } = opts;
+  const { now, days, dayStart, dayEnd, bufferMin } = opts;
+  const gap = bufferMin * MIN_MS;
   const k = toKst(now);
   const earliest = Math.max(Math.ceil(now / SLOT_MS) * SLOT_MS, notBefore);
   for (let i = 0; i < days; i++) {
@@ -23,7 +24,7 @@ function findSlot(busy, durMs, limit, opts, notBefore = 0) {
     const close = fromKst(k.y, k.m, k.d + i, dayEnd);
     for (let s = Math.max(open, earliest); s + durMs <= close; s += SLOT_MS) {
       if (s + durMs > limit) return null;
-      if (!overlaps(busy, s, s + durMs, opts.bufferMin * MIN_MS)) return s;
+      if (!overlaps(busy, s, s + durMs, gap)) return s;
     }
   }
   return null;

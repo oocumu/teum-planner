@@ -1,0 +1,53 @@
+name: Uptime Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - id: probe
+        env:
+          PAGES_URL: https://oocumu.github.io/teum-planner/build.json
+          API_URL: ${{ vars.DEPLOY_URL }}
+        run: |
+          probe() {
+            local name=$1 url=$2
+            local out code time
+            out=$(curl -s -o /tmp/body -w '%{http_code} %{time_total}' --max-time 15 "$url" || echo "000 15")
+            code=${out% *}; time=${out#* }
+            echo "| $name | $url | $code | ${time}s |" >> rows.md
+            [ "$code" = "200" ]
+          }
+          echo "| 대상 | URL | 상태 | 응답 시간 |" > rows.md
+          echo "|---|---|---|---|" >> rows.md
+          fail=0
+          probe "GitHub Pages" "$PAGES_URL" || fail=1
+          if [ -n "$API_URL" ]; then probe "클라우드 API" "$API_URL/healthz" || fail=1; fi
+          cat rows.md >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=$fail" >> "$GITHUB_OUTPUT"
+      - uses: actions/github-script@v7
+        env:
+          FAILED: ${{ steps.probe.outputs.failed }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const table = fs.readFileSync('rows.md', 'utf8');
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, labels: 'incident,uptime', state: 'open' });
+            if (process.env.FAILED === '1') {
+              if (open.length) return github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body: `여전히 응답 없음\n\n${table}\n${runUrl}` });
+              await github.rest.issues.create({ owner, repo, title: '서비스 응답 없음 (Uptime Monitor)', labels: ['incident', 'uptime'], body: `${table}\n${runUrl}` });
+              core.setFailed('health check failed');
+            } else if (open.length) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body: `복구 확인\n\n${table}\n${runUrl}` });
+              await github.rest.issues.update({ owner, repo, issue_number: open[0].number, state: 'closed' });
+            }

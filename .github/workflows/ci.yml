@@ -36,6 +36,8 @@ jobs:
               - 'public/**'
               - 'scripts/**'
               - 'test/**'
+              - 'config/**'
+              - 'e2e/**'
               - 'package.json'
             ci:
               - '.github/**'
@@ -119,24 +121,12 @@ jobs:
   deploy:
     needs: [changes, test, coverage, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.changes.outputs.app == 'true'
-    runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: pages
-        uses: actions/deploy-pages@v4
+      pull-requests: read
+    uses: ./.github/workflows/reusable-pages.yml
 
   summary:
     needs: [changes, test, coverage, e2e, deploy]

@@ -1,0 +1,153 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'config/**'
+      - 'Dockerfile'
+      - 'package.json'
+      - '.github/workflows/docker.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'Dockerfile'
+      - '.github/workflows/docker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  issues: write
+
+env:
+  IMAGE: ghcr.io/oocumu/teum-planner
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=v${{ steps.version.outputs.version }},enable={{is_default_branch}}
+            type=ref,event=pr
+      - id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            APP_VERSION=${{ steps.version.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: |
+          {
+            echo "### 이미지"
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo "digest: ${{ steps.push.outputs.digest }}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: 푸시한 이미지 실행
+        run: docker run -d --name teum -p 3000:3000 "$IMAGE@${{ needs.build.outputs.digest }}"
+      - name: HEALTHCHECK 통과 대기
+        run: |
+          for i in $(seq 1 30); do
+            state=$(docker inspect -f '{{.State.Health.Status}}' teum)
+            echo "health: $state"
+            [ "$state" = "healthy" ] && exit 0
+            sleep 2
+          done
+          docker logs teum
+          exit 1
+      - name: API 동작 확인
+        run: |
+          curl -fsS localhost:3000/healthz | tee health.json
+          node -e "const h=require('./health.json'); if (h.commit !== '${{ github.sha }}') throw new Error('commit mismatch')"
+          curl -fsS -X POST localhost:3000/api/plan -H 'content-type: application/json' \
+            -d '{"text":"내일 3시 회의, 과제 2시간"}' | tee plan.json
+          node -e "const p=require('./plan.json'); if (p.placed.length !== 2) throw new Error('plan failed')"
+          {
+            echo "### 컨테이너 실행 검증"
+            echo '```json'
+            cat health.json
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: docker logs teum
+
+  deploy:
+    needs: [build, verify]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.DEPLOY_URL }}
+    steps:
+      - id: hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ] || [ -z "${{ vars.DEPLOY_URL }}" ]; then
+            echo "::notice::RENDER_DEPLOY_HOOK_URL 시크릿 또는 DEPLOY_URL 변수가 없어 클라우드 배포를 건너뜁니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          image=$(node -p "encodeURIComponent('${IMAGE}@${{ needs.build.outputs.digest }}')")
+          curl -fsS -X POST "${HOOK}&imgURL=${image}"
+      - if: steps.hook.outputs.skip != 'true'
+        name: 새 버전 헬스체크 (최대 10분)
+        run: |
+          for i in $(seq 1 60); do
+            body=$(curl -fsS --max-time 10 "${{ vars.DEPLOY_URL }}/healthz" || true)
+            echo "$i: $body"
+            echo "$body" | grep -q '"commit":"${{ github.sha }}"' && exit 0
+            sleep 10
+          done
+          exit 1
+      - if: failure() && steps.hook.outputs.skip != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '클라우드 배포 헬스체크 실패',
+              labels: ['incident'],
+              body: `새 이미지가 10분 안에 /healthz를 통과하지 못했습니다.\n\n${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            });

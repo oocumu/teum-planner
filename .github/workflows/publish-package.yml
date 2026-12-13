@@ -1,0 +1,75 @@
+name: Publish Package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/core/**'
+      - 'src/parser.js'
+      - 'src/scheduler.js'
+      - 'src/flags.js'
+      - 'src/experiment.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@oocumu'
+      - run: node scripts/pack-core.js
+      - id: check
+        working-directory: packages/core
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "@oocumu/teum-core@$version" version > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.exists == 'false'
+        working-directory: packages/core
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
+      - run: |
+          {
+            echo "### @oocumu/teum-core@${{ steps.check.outputs.version }}"
+            if [ "${{ steps.check.outputs.exists }}" = "true" ]; then echo "이미 배포된 버전이라 건너뜀"; else echo "GitHub Packages에 배포 완료"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@oocumu'
+      - env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir smoke && cd smoke
+          npm init -y > /dev/null
+          npm install "@oocumu/teum-core@${{ needs.publish.outputs.version }}" --no-audit --no-fund
+          npm ls @oocumu/teum-core
+          node --input-type=module -e "
+            import { parse, buildSchedule } from '@oocumu/teum-core';
+            const { placed } = buildSchedule(parse('내일 3시 회의, 과제 2시간'));
+            if (placed.length !== 2) throw new Error('smoke test failed');
+            console.log('설치 검증 통과:', placed.map((t) => t.title).join(', '));
+          "

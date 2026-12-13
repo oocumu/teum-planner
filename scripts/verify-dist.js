@@ -3,7 +3,7 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const dist = resolve(process.argv[2] ?? 'dist');
-const required = ['index.html', 'app.js', 'style.css', 'lib/parser.js', 'lib/scheduler.js', 'build.json'];
+const required = ['index.html', 'app.js', 'style.css', 'lib/parser.js', 'lib/scheduler.js', 'lib/flags.js', 'lib/experiment.js', 'flags.json', 'build.json'];
 
 for (const file of required) {
   await access(join(dist, file));

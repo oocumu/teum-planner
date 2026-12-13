@@ -89,3 +89,27 @@ button {
   .card { grid-template-columns: 1fr auto; }
   .time { grid-column: 1 / -1; }
 }
+
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.chip {
+  justify-self: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.chip:hover { border-color: var(--accent); }
+
+.debug {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  overflow-x: auto;
+}

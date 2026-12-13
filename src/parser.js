@@ -19,7 +19,7 @@ export function fromKst(y, m, d, h = 0, min = 0) {
 }
 
 const DAY_RE = /(오늘|내일|모레|(다음\s*주\s*)?([일월화수목금토])요일)/;
-const TIME_RE = /(오전|오후|아침|저녁|밤)?\s*(\d{1,2})\s*시(?!간)(?:\s*(\d{1,2})\s*분|\s*(반))?/;
+const TIME_RE = /(오전|오후|아침|저녁|밤|새벽)?\s*(\d{1,2})\s*시(?!간)(?:\s*(\d{1,2})\s*분|\s*(반))?/;
 const DURATION_RE = /(\d+(?:\.\d+)?)\s*시간(?:\s*동안)?|(\d+)\s*분\s*동안/;
 const DEADLINE_RE = /까지/;
 const HIGH_RE = /급함|급하게|중요|꼭|반드시/;

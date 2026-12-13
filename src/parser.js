@@ -19,7 +19,10 @@ export function fromKst(y, m, d, h = 0, min = 0) {
 }
 
 const DAY_RE = /(오늘|내일|모레|(다음\s*주\s*)?([일월화수목금토])요일)/;
-const TIME_RE = /(오전|오후|아침|저녁|밤|새벽)?\s*(\d{1,2})\s*시(?!간)(?:\s*(\d{1,2})\s*분|\s*(반))?/;
+const AM = ['오전', '아침', '새벽'];
+const PM = ['오후', '저녁', '밤'];
+const MERIDIEM = [...AM, ...PM].join('|');
+const TIME_RE = new RegExp(`(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?!간)(?:\\s*(\\d{1,2})\\s*분|\\s*(반))?`);
 const DURATION_RE = /(\d+(?:\.\d+)?)\s*시간(?:\s*동안)?|(\d+)\s*분\s*동안/;
 const DEADLINE_RE = /까지/;
 const HIGH_RE = /급함|급하게|중요|꼭|반드시/;
@@ -46,7 +49,7 @@ function resolveTime(text) {
   if (!match) return null;
   let h = Number(match[2]);
   const min = match[4] ? 30 : Number(match[3] ?? 0);
-  const pm = ['오후', '저녁', '밤'].includes(match[1]);
+  const pm = PM.includes(match[1]);
   if ((pm && h < 12) || (!match[1] && h >= 1 && h <= 7)) h += 12;
   if (h > 23 || min > 59) return null;
   return { h, min };

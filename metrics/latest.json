@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T14:00:37.450686+00:00",
+  "generated_at": "2026-12-13T14:01:29.484649+00:00",
   "repository": "oocumu/teum-planner",
   "demo": false,
-  "run_url": "https://github.com/oocumu/teum-planner/actions/runs/49118628841",
+  "run_url": "https://github.com/oocumu/teum-planner/actions/runs/49118717196",
   "config": {
     "repo": "oocumu/teum-planner",
     "deploy_workflow": "ci.yml",
@@ -11,12 +11,12 @@
     "history_weeks": 8
   },
   "current_week": {
-    "deployments": 2,
-    "deploy_attempts": 2,
+    "deployments": 3,
+    "deploy_attempts": 3,
     "failed_deployments": 0,
-    "deployments_per_week": 2.0,
-    "lead_time_hours": 93.24,
-    "lead_time_samples": 12,
+    "deployments_per_week": 3.0,
+    "lead_time_hours": 0.07,
+    "lead_time_samples": 17,
     "mttr_hours": null,
     "recovery_samples": 0,
     "change_failure_rate": 0.0,
@@ -41,12 +41,12 @@
     "partial": false
   },
   "summary": {
-    "deployments": 6,
-    "deploy_attempts": 6,
+    "deployments": 7,
+    "deploy_attempts": 7,
     "failed_deployments": 0,
-    "deployments_per_week": 0.75,
+    "deployments_per_week": 0.88,
     "lead_time_hours": 0.05,
-    "lead_time_samples": 25,
+    "lead_time_samples": 30,
     "mttr_hours": null,
     "recovery_samples": 0,
     "change_failure_rate": 0.0,
@@ -64,9 +64,18 @@
     "mttr": "배포 실패 → 다음 성공 배포까지 걸린 시간 + incident 이슈 생성→종료 시간 (평균)",
     "change_failure_rate": "실패한 배포 실행 수 ÷ 전체 배포 시도 수 (cancelled/skipped 제외)"
   },
-  "run_number": "35",
+  "run_number": "42",
   "dashboard_url": "https://oocumu.github.io/teum-planner/dashboard/",
   "recent_deploys": [
+    {
+      "number": 24,
+      "conclusion": "success",
+      "sha": "eb9ef1da6c81c9758dd92ace9115c0104cf74768",
+      "title": "feat: 패키지·Docker·의존성 보안 자동화와 멀티 플랫폼 배포 (#21)",
+      "event": "push",
+      "url": "https://github.com/oocumu/teum-planner/actions/runs/49118542124",
+      "finished": "2026-12-13T14:00:41+00:00"
+    },
     {
       "number": 21,
       "conclusion": "success",
@@ -124,6 +133,13 @@
   ],
   "artifacts": [
     {
+      "name": "dora-metrics-35",
+      "size": 154143,
+      "created": "2026-12-13T14:00:48+00:00",
+      "expired": false,
+      "url": "https://github.com/oocumu/teum-planner/actions/runs/49118628841"
+    },
+    {
       "name": "dora-metrics-34",
       "size": 153913,
       "created": "2026-12-13T13:58:35+00:00",
@@ -171,13 +187,6 @@
       "created": "2026-12-12T10:59:36+00:00",
       "expired": false,
       "url": "https://github.com/oocumu/teum-planner/actions/runs/48966033605"
-    },
-    {
-      "name": "dora-metrics-25",
-      "size": 144363,
-      "created": "2026-12-06T22:20:51+00:00",
-      "expired": false,
-      "url": "https://github.com/oocumu/teum-planner/actions/runs/47709430623"
     }
   ]
 }

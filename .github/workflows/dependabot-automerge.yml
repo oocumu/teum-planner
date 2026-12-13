@@ -1,64 +1,59 @@
 name: Dependabot Auto-merge
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 
 permissions:
   contents: write
   pull-requests: write
-  actions: read
 
 jobs:
   automerge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
-      - id: meta
-        uses: dependabot/fetch-metadata@v2
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - id: policy
-        env:
-          TYPE: ${{ steps.meta.outputs.update-type }}
-          DEP: ${{ steps.meta.outputs.dependency-type }}
-          ECO: ${{ steps.meta.outputs.package-ecosystem }}
-        run: |
-          ok=false
-          if [ "$TYPE" = "version-update:semver-patch" ]; then ok=true; fi
-          if [ "$TYPE" = "version-update:semver-minor" ] && [ "$DEP" = "direct:development" ]; then ok=true; fi
-          if [ "$ECO" = "github_actions" ] && [ "$TYPE" != "version-update:semver-major" ]; then ok=true; fi
-          echo "merge=$ok" >> "$GITHUB_OUTPUT"
-          {
-            echo "| 항목 | 값 |"; echo "|---|---|"
-            echo "| update-type | $TYPE |"; echo "| dependency-type | $DEP |"; echo "| ecosystem | $ECO |"
-            echo "| 자동 병합 | $ok |"
-          } >> "$GITHUB_STEP_SUMMARY"
-      - if: steps.policy.outputs.merge == 'true'
-        name: CI 통과 대기 후 병합
-        uses: actions/github-script@v7
+      - uses: actions/github-script@v7
         with:
           script: |
-            const pr = context.payload.pull_request;
+            const run = context.payload.workflow_run;
             const { owner, repo } = context.repo;
-            for (let i = 0; i < 60; i++) {
-              const { data } = await github.rest.actions.listWorkflowRunsForRepo({ owner, repo, head_sha: pr.head.sha, event: 'pull_request' });
-              const ci = data.workflow_runs.find((r) => r.name === 'CI');
-              if (ci?.status === 'completed') {
-                if (ci.conclusion !== 'success') return core.setFailed(`CI ${ci.conclusion}: 자동 병합하지 않음`);
-                await github.rest.pulls.merge({ owner, repo, pull_number: pr.number, merge_method: 'squash' });
-                return core.info('병합 완료');
-              }
-              await new Promise((r) => setTimeout(r, 20000));
+            const { data: prs } = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${run.head_branch}` });
+            const pr = prs[0];
+            if (!pr) return core.info('열린 PR 없음');
+
+            const { data: commit } = await github.rest.repos.getCommit({ owner, repo, ref: run.head_sha });
+            const message = commit.commit.message;
+            const updates = [...message.matchAll(/dependency-name: (\S+)\n\s+dependency-(?:version: \S+\n\s+dependency-)?type: (\S+)\n\s+update-type: (\S+)/g)]
+              .map(([, name, depType, updateType]) => ({ name, depType, updateType }));
+            const ecosystem = run.head_branch.split('/')[1];
+
+            const allowed = (u) =>
+              u.updateType === 'version-update:semver-patch' ||
+              (u.updateType === 'version-update:semver-minor' && u.depType === 'direct:development') ||
+              (ecosystem === 'github_actions' && u.updateType !== 'version-update:semver-major');
+            const ok = run.conclusion === 'success' && updates.length > 0 && updates.every(allowed);
+
+            await core.summary
+              .addHeading(`#${pr.number} ${pr.title}`, 3)
+              .addTable([
+                [{ data: '패키지', header: true }, { data: 'dependency-type', header: true }, { data: 'update-type', header: true }, { data: '허용', header: true }],
+                ...updates.map((u) => [u.name, u.depType, u.updateType, allowed(u) ? 'O' : 'X']),
+              ])
+              .addRaw(`CI: ${run.conclusion} → 자동 병합: ${ok}`)
+              .write();
+
+            if (ok) {
+              await github.rest.pulls.merge({ owner, repo, pull_number: pr.number, merge_method: 'squash' });
+              return core.info('병합 완료');
             }
-            core.setFailed('CI 대기 시간 초과');
-      - if: steps.policy.outputs.merge != 'true'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.pull_request.number,
-              body: '자동 병합 조건(patch, 개발 의존성 minor, Actions major 제외)에 해당하지 않아 직접 검토가 필요합니다.',
-            });
+            const reason = run.conclusion !== 'success'
+              ? `CI가 ${run.conclusion} 상태라 자동 병합하지 않았습니다.`
+              : '자동 병합 조건(patch, 개발 의존성 minor, Actions major 제외)에 해당하지 않아 직접 검토가 필요합니다.';
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
+            if (!comments.some((c) => c.body.includes('<!-- automerge -->'))) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: `<!-- automerge -->\n${reason}` });
+            }

@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: meta
-        uses: dependabot/fetch-metadata@v2
+        uses: dependabot/fetch-metadata@v3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - id: policy
@@ -36,7 +36,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - if: steps.policy.outputs.merge == 'true'
         name: CI 통과 대기 후 병합
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;
@@ -53,7 +53,7 @@ jobs:
             }
             core.setFailed('CI 대기 시간 초과');
       - if: steps.policy.outputs.merge != 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.createComment({

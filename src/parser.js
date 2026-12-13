@@ -23,6 +23,9 @@ const AM = ['오전', '아침', '새벽'];
 const PM = ['오후', '저녁', '밤'];
 const MERIDIEM = [...AM, ...PM].join('|');
 const TIME_RE = new RegExp(`(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?!간)(?:\\s*(\\d{1,2})\\s*분|\\s*(반))?`);
+const RANGE_RE = new RegExp(
+  `(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?:\\s*(반))?\\s*(?:~|-|부터)\\s*(${MERIDIEM})?\\s*(\\d{1,2})\\s*시(?:\\s*(반))?(?:\\s*까지)?`,
+);
 const DURATION_RE = /(\d+(?:\.\d+)?)\s*시간(?:\s*동안)?|(\d+)\s*분\s*동안/;
 const DEADLINE_RE = /까지/;
 const HIGH_RE = /급함|급하게|중요|꼭|반드시/;
@@ -55,6 +58,19 @@ function resolveTime(text) {
   return { h, min };
 }
 
+function resolveRange(text) {
+  const match = text.match(RANGE_RE);
+  if (!match) return null;
+  let sh = Number(match[2]);
+  if ((PM.includes(match[1]) && sh < 12) || (!match[1] && sh >= 1 && sh <= 7)) sh += 12;
+  let eh = Number(match[5]);
+  if (PM.includes(match[4]) && eh < 12) eh += 12;
+  const start = sh * 60 + (match[3] ? 30 : 0);
+  let end = eh * 60 + (match[6] ? 30 : 0);
+  while (end <= start) end += 12 * 60;
+  return { h: sh, min: start % 60, durationMin: end - start };
+}
+
 function resolveDuration(text) {
   const match = text.match(DURATION_RE);
   if (!match) return null;
@@ -63,6 +79,7 @@ function resolveDuration(text) {
 
 function cleanTitle(text) {
   let title = text
+    .replace(RANGE_RE, ' ')
     .replace(DAY_RE, ' ')
     .replace(TIME_RE, ' ')
     .replace(DURATION_RE, ' ')
@@ -81,8 +98,9 @@ function cleanTitle(text) {
 
 export function parseItem(text, now = Date.now()) {
   const day = resolveDay(text, now);
-  const time = resolveTime(text);
-  const duration = resolveDuration(text);
+  const range = resolveRange(text);
+  const time = range ?? resolveTime(text);
+  const duration = range?.durationMin ?? resolveDuration(text);
   const priority = HIGH_RE.test(text) ? 1 : LOW_RE.test(text) ? 3 : 2;
   const task = {
     title: cleanTitle(text),
@@ -93,7 +111,7 @@ export function parseItem(text, now = Date.now()) {
     priority,
   };
 
-  if (DEADLINE_RE.test(text)) {
+  if (DEADLINE_RE.test(text) && !range) {
     const base = day ?? toKst(now);
     const at = time
       ? fromKst(base.y, base.m, base.d, time.h, time.min)

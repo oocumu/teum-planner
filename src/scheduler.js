@@ -10,8 +10,8 @@ function byUrgency(a, b) {
   return da - db;
 }
 
-function overlaps(busy, start, end) {
-  return busy.some(([a, b]) => start < b && end > a);
+function overlaps(busy, start, end, gap = 0) {
+  return busy.some(([a, b]) => start < b + gap && end + gap > a);
 }
 
 function findSlot(busy, durMs, limit, opts, notBefore = 0) {
@@ -23,7 +23,7 @@ function findSlot(busy, durMs, limit, opts, notBefore = 0) {
     const close = fromKst(k.y, k.m, k.d + i, dayEnd);
     for (let s = Math.max(open, earliest); s + durMs <= close; s += SLOT_MS) {
       if (s + durMs > limit) return null;
-      if (!overlaps(busy, s, s + durMs)) return s;
+      if (!overlaps(busy, s, s + durMs, opts.bufferMin * MIN_MS)) return s;
     }
   }
   return null;
@@ -63,7 +63,7 @@ function expandHabits(tasks, opts) {
 }
 
 export function buildSchedule(input, options = {}) {
-  const opts = { now: Date.now(), days: 7, dayStart: 9, dayEnd: 22, ...options };
+  const opts = { now: Date.now(), days: 7, dayStart: 9, dayEnd: 22, bufferMin: 0, ...options };
   const tasks = expandHabits(input, opts);
   const busy = [];
   const placed = [];

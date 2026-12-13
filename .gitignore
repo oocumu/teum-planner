@@ -9,3 +9,4 @@ playwright-report/
 coverage/
 data/
 lcov.info
+packages/core/lib/

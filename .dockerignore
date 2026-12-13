@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+.git
+.github
+docs
+dashboard
+metrics
+packages
+e2e
+test
+.env

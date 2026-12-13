@@ -1,6 +1,6 @@
 {
   "name": "@oocumu/teum-core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "틈 플래너의 자유 문장 파서, 자동 일정 배치, Feature Flag·A/B 할당 모듈",
   "type": "module",
   "exports": {

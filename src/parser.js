@@ -31,7 +31,8 @@ const HABIT_RE = /(매일|평일|주말|매주\s*([일월화수목금토])요일
 const DEADLINE_RE = /까지/;
 const HIGH_RE = /급함|급하게|중요|꼭|반드시/;
 const LOW_RE = /여유|천천히|좀|시간\s*나면/;
-const FILLER_RE = /(해야\s*(함|됨|해|한다)|하기|할\s*것|에|는|은)$/;
+const FILLER_RE = /(해야\s*(함|됨|해|한다|하는데)|가야\s*(해|함|됨|한다)|하기|할\s*것|에|는|은)$/;
+const LEADING_RE = /^(에서|에|은|는)\s+/;
 
 function resolveDay(text, now) {
   const match = text.match(DAY_RE);
@@ -113,6 +114,7 @@ function cleanTitle(text) {
     prev = title;
     title = title.replace(FILLER_RE, '').trim();
   } while (title !== prev);
+  title = title.replace(LEADING_RE, '');
   return title || text.trim();
 }
 

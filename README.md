@@ -452,6 +452,9 @@ npm start          # http://localhost:3000
 | [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) | 행동 강령 |
 | [docs/adr](docs/adr) | 기술 결정 기록 |
 | [Discussions](https://github.com/oocumu/teum-planner/discussions) | 질문, 아이디어, RFC |
+| [docs/submissions](docs/submissions) | 주차별 과제 제출 링크 |
+| [docs/experiments](docs/experiments) | Lean Startup 실험 기록 |
+| [docs/deployment-strategy.md](docs/deployment-strategy.md) | 배포 전략 |
 
 <br/>
 

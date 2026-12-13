@@ -18,3 +18,15 @@ test('시각 있는 반복 일정은 지난 회차를 건너뛰고 고정 일정
   assert.deepEqual(placed.map((t) => t.start), [iso(2026, 11, 16, 9, 0), iso(2026, 11, 18, 9, 0)]);
   assert.ok(placed.every((t) => t.type === 'event'));
 });
+
+test('휴식 버퍼를 주면 고정 일정과 간격을 둔다', () => {
+  const tasks = parse('오늘 10시 회의 2시간, 과제', NOW);
+  const { placed } = buildSchedule(tasks, { now: NOW, bufferMin: 10 });
+  assert.equal(placed.find((t) => t.title === '과제').start, iso(2026, 11, 14, 12, 30));
+});
+
+test('휴식 버퍼는 할 일끼리도 적용된다', () => {
+  const tasks = parse('꼭 은행 가기, 장보기', NOW);
+  const { placed } = buildSchedule(tasks, { now: NOW, bufferMin: 10 });
+  assert.equal(Date.parse(placed[1].start) - Date.parse(placed[0].end), 30 * 60000);
+});

@@ -14,7 +14,7 @@ jobs:
   prime:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-deps
 
   plan:
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     name: "${{ matrix.mode }} #${{ matrix.run }}"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: start
         run: echo "ms=$(node -p 'Date.now()')" >> "$GITHUB_OUTPUT"
       - id: deps
@@ -56,7 +56,7 @@ jobs:
             require("fs").writeFileSync("bench.json", JSON.stringify(out));
             console.log(out);
           '
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bench-${{ matrix.mode }}-${{ matrix.run }}
           path: bench.json
@@ -65,8 +65,8 @@ jobs:
     needs: measure
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: bench-*
           path: bench
@@ -74,7 +74,7 @@ jobs:
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - run: cat docs/ci-optimization-report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ci-optimization-report
           path: docs/ci-optimization-report.md

@@ -35,7 +35,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-deps
         with:
           node-version: ${{ matrix.node }}
@@ -44,7 +44,7 @@ jobs:
       - if: ${{ matrix.coverage }}
         run: node --test --experimental-test-coverage
       - if: inputs.artifact != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact }}
           path: dist

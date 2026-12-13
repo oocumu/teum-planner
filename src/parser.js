@@ -75,16 +75,19 @@ function resolveRange(text) {
   return { h: sh, min: start % 60, durationMin: end - start };
 }
 
+const REPEAT_PRESETS = {
+  매일: [0, 1, 2, 3, 4, 5, 6],
+  평일: [1, 2, 3, 4, 5],
+  주말: [0, 6],
+};
+
 function resolveRepeat(text) {
   const match = text.match(HABIT_RE);
   if (!match) return null;
-  let days;
-  if (match[1] === '매일') days = [0, 1, 2, 3, 4, 5, 6];
-  else if (match[1] === '평일') days = [1, 2, 3, 4, 5];
-  else if (match[1] === '주말') days = [0, 6];
-  else if (match[2]) days = [WEEKDAYS.indexOf(match[2])];
-  else days = [...new Set([...match[3]].map((c) => WEEKDAYS.indexOf(c)))].sort((a, b) => a - b);
-  return { days };
+  if (REPEAT_PRESETS[match[1]]) return { days: REPEAT_PRESETS[match[1]] };
+  const chars = match[2] ?? match[3];
+  const days = [...new Set([...chars].map((c) => WEEKDAYS.indexOf(c)))];
+  return { days: days.sort((a, b) => a - b) };
 }
 
 function resolveDuration(text) {

@@ -292,14 +292,16 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 #### 7.3.1 이번 주 지표
 
-> 자동 생성: 2026-12-13 23:05 KST · 이번 주: 2026-12-07 ~ (진행 중) · 지난 주: 2026-11-30 ~ 2026-12-06 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49119165003)
+> 자동 생성: 2026-12-13 23:07 KST · 이번 주: 2026-12-07 ~ (진행 중) · 지난 주: 2026-11-30 ~ 2026-12-06 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49119324185)
 
 | 지표 | 이번 주 (진행 중) | 지난 주 | 최근 8주 | 등급 (최근 8주) |
 |---|---:|---:|---:|:---:|
 | 배포 빈도 | 4회 | 0회 | 주 1.0회 | 🔵 High |
 | 변경 리드 타임 | 4분 | — | 3분 | 🟢 Elite |
 | 평균 복구 시간 (MTTR) | — | — | — | — |
-| 변경 실패율 | 0.0% | — | 0.0% | 🟢 Elite |
+| 변경 실패율 | 20.0% | — | 11.1% | 🟢 Elite |
+
+> 🚨 12/13 23:06에 실패한 배포가 아직 복구되지 않았습니다.
 
 ![DORA 지표 추이](docs/dora/dora-chart.png)
 
@@ -307,7 +309,7 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 | 주 (월요일) | 배포 | 실패 | 리드 타임 | MTTR | 실패율 |
 |---|---:|---:|---:|---:|---:|
-| 2026-12-07 (진행 중) | 4 | 0 | 4분 | — | 0.0% |
+| 2026-12-07 (진행 중) | 4 | 1 | 4분 | — | 20.0% |
 | 2026-11-30 | 0 | 0 | — | — | — |
 | 2026-11-23 | 0 | 0 | — | — | — |
 | 2026-11-16 | 0 | 0 | — | — | — |
@@ -326,10 +328,11 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 #### 7.3.3 워크플로우 실행 결과
 
-`ci.yml` 최근 실행 8건 (이 기록으로 지표를 계산합니다)
+`ci.yml` 최근 실행 9건 (이 기록으로 지표를 계산합니다)
 
 | 실행 | 결과 | 완료 시각 (KST) | 커밋 | 트리거 |
 |---|:---:|---|---|---|
+| [#44](https://github.com/oocumu/teum-planner/actions/runs/49119146531) | ❌ 실패 | 12/13 23:06 | `519539c` CI | workflow_dispatch |
 | [#39](https://github.com/oocumu/teum-planner/actions/runs/49118937505) | ✅ 성공 | 12/13 23:04 | `b5d799e` fix(parser): 제목의 조사·어미 정리, @oocumu/teum- | push |
 | [#24](https://github.com/oocumu/teum-planner/actions/runs/49118542124) | ✅ 성공 | 12/13 23:00 | `eb9ef1d` feat: 패키지·Docker·의존성 보안 자동화와 멀티 플랫폼 배포 ( | push |
 | [#21](https://github.com/oocumu/teum-planner/actions/runs/49118220269) | ✅ 성공 | 12/13 22:57 | `a4cf173` feat: Feature Flag·A/B 실험·Canary 롤아웃 (#2 | push |
@@ -343,10 +346,11 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 매 실행마다 `latest.json`, `history.json`, 그래프 PNG를 아티팩트로 저장합니다 (보관 90일).
 
-- 이번 실행: **`dora-metrics-54`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49119165003)
+- 이번 실행: **`dora-metrics-55`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49119324185)
 
 | 아티팩트 | 크기 | 생성 시각 (KST) |
 |---|---:|---|
+| [`dora-metrics-54`](https://github.com/oocumu/teum-planner/actions/runs/49119165003) | 147.6 KB | 12/13 23:06 |
 | [`dora-metrics-50`](https://github.com/oocumu/teum-planner/actions/runs/49119114107) | 147.7 KB | 12/13 23:05 |
 | [`dora-metrics-49`](https://github.com/oocumu/teum-planner/actions/runs/49118990868) | 150.8 KB | 12/13 23:04 |
 | [`dora-metrics-47`](https://github.com/oocumu/teum-planner/actions/runs/49118906641) | 150.7 KB | 12/13 23:03 |
@@ -354,7 +358,6 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 | [`dora-metrics-42`](https://github.com/oocumu/teum-planner/actions/runs/49118717196) | 150.8 KB | 12/13 23:01 |
 | [`dora-metrics-35`](https://github.com/oocumu/teum-planner/actions/runs/49118628841) | 150.5 KB | 12/13 23:00 |
 | [`dora-metrics-34`](https://github.com/oocumu/teum-planner/actions/runs/49118367975) | 150.3 KB | 12/13 22:58 |
-| [`dora-metrics-32`](https://github.com/oocumu/teum-planner/actions/runs/49118337878) | 150.6 KB | 12/13 22:57 |
 
 같은 내용은 저장소에도 커밋됩니다: [`metrics/latest.json`](metrics/latest.json) · [`metrics/history.json`](metrics/history.json)
 
@@ -362,18 +365,18 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 ```json
 {
-  "generated_at": "2026-12-13T14:05:55.600091+00:00",
+  "generated_at": "2026-12-13T14:07:02.216928+00:00",
   "repository": "oocumu/teum-planner",
   "summary": {
     "deployments": 8,
-    "deploy_attempts": 8,
-    "failed_deployments": 0,
+    "deploy_attempts": 9,
+    "failed_deployments": 1,
     "deployments_per_week": 1.0,
     "lead_time_hours": 0.05,
     "lead_time_samples": 36,
     "mttr_hours": null,
     "recovery_samples": 0,
-    "change_failure_rate": 0.0,
+    "change_failure_rate": 11.1,
     "grades": {
       "deployments_per_week": "🔵 High",
       "lead_time_hours": "🟢 Elite",

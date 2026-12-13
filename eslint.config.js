@@ -2,10 +2,10 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist/', 'node_modules/', 'dashboard/', '_site/'] },
+  { ignores: ['dist/', 'node_modules/', 'dashboard/', '_site/', 'test-results/', 'playwright-report/', 'coverage/'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.js', 'scripts/**/*.js', 'test/**/*.js', 'eslint.config.js'],
+    files: ['src/**/*.js', 'scripts/**/*.js', 'test/**/*.js', 'e2e/**/*.js', 'experiments/**/*.js', 'packages/**/*.js', '*.config.js'],
     languageOptions: { globals: globals.node },
   },
   {

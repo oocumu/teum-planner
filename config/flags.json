@@ -1,0 +1,28 @@
+{
+  "flags": {
+    "habit_parsing": {
+      "description": "반복 일정(매일·평일·요일) 인식",
+      "enabled": true,
+      "environments": ["development", "preview"]
+    },
+    "break_buffer": {
+      "description": "일정 사이 10분 휴식 버퍼",
+      "enabled": true,
+      "targetUsers": ["tester-01", "tester-02"],
+      "rollout": 0
+    },
+    "ai_parsing": {
+      "description": "Gemini API로 입력 분석 (서버 전용)",
+      "enabled": true,
+      "environments": ["development", "production"]
+    }
+  },
+  "experiments": {
+    "onboarding_examples": {
+      "description": "입력창 아래 예시 문장 칩 노출 여부",
+      "variants": ["control", "examples"],
+      "weights": [50, 50],
+      "primaryMetric": "first_plan_rate"
+    }
+  }
+}

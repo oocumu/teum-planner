@@ -1,0 +1,10 @@
+{
+  "flag": "break_buffer",
+  "stages": [1, 10, 50, 100],
+  "current": 0,
+  "healthCheck": {
+    "requests": 200,
+    "maxErrorRate": 2,
+    "maxP95Ms": 500
+  }
+}

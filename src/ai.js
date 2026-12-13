@@ -43,9 +43,11 @@ export async function extractTasks(text, options = {}) {
     apiKey = process.env.GEMINI_API_KEY,
     model = process.env.GEMINI_MODEL || 'gemini-2.5-flash',
     fetchImpl = globalThis.fetch,
+    parseOptions = {},
   } = options;
+  const fallback = () => parse(text, now, parseOptions);
 
-  if (!apiKey) return { source: 'rule', tasks: parse(text, now) };
+  if (!apiKey) return { source: 'rule', tasks: fallback() };
 
   try {
     const res = await fetchImpl(`${ENDPOINT}/${model}:generateContent`, {
@@ -62,7 +64,7 @@ export async function extractTasks(text, options = {}) {
     const tasks = normalize(JSON.parse(raw.replace(/```(json)?/g, '')).tasks);
     if (tasks.length) return { source: 'ai', tasks };
   } catch (err) {
-    return { source: 'rule', tasks: parse(text, now), error: err.message };
+    return { source: 'rule', tasks: fallback(), error: err.message };
   }
-  return { source: 'rule', tasks: parse(text, now) };
+  return { source: 'rule', tasks: fallback() };
 }

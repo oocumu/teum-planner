@@ -16,11 +16,14 @@
     "lint": "eslint .",
     "test": "node --test",
     "build": "node scripts/build.js",
-    "verify": "node scripts/verify-dist.js dist"
+    "verify": "node scripts/verify-dist.js dist",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80",
+    "e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",
     "eslint": "^9.15.0",
-    "globals": "^15.12.0"
+    "globals": "^15.12.0",
+    "@playwright/test": "^1.66.0"
   }
 }

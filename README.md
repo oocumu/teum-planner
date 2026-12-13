@@ -292,7 +292,7 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 #### 7.3.1 이번 주 지표
 
-> 자동 생성: 2026-12-13 22:53 KST · 이번 주: 2026-12-07 ~ (진행 중) · 지난 주: 2026-11-30 ~ 2026-12-06 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49117912692)
+> 자동 생성: 2026-12-13 22:54 KST · 이번 주: 2026-12-07 ~ (진행 중) · 지난 주: 2026-11-30 ~ 2026-12-06 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49117933053)
 
 | 지표 | 이번 주 (진행 중) | 지난 주 | 최근 8주 | 등급 (최근 8주) |
 |---|---:|---:|---:|:---:|
@@ -339,10 +339,11 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 매 실행마다 `latest.json`, `history.json`, 그래프 PNG를 아티팩트로 저장합니다 (보관 90일).
 
-- 이번 실행: **`dora-metrics-27`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49117912692)
+- 이번 실행: **`dora-metrics-28`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49117933053)
 
 | 아티팩트 | 크기 | 생성 시각 (KST) |
 |---|---:|---|
+| [`dora-metrics-27`](https://github.com/oocumu/teum-planner/actions/runs/49117912692) | 141.0 KB | 12/13 22:53 |
 | [`dora-metrics-26`](https://github.com/oocumu/teum-planner/actions/runs/48966033605) | 141.0 KB | 12/12 19:59 |
 | [`dora-metrics-25`](https://github.com/oocumu/teum-planner/actions/runs/47709430623) | 141.0 KB | 12/07 07:20 |
 | [`dora-metrics-24`](https://github.com/oocumu/teum-planner/actions/runs/46315969100) | 140.6 KB | 11/30 07:07 |
@@ -350,7 +351,6 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 | [`dora-metrics-22`](https://github.com/oocumu/teum-planner/actions/runs/43757255045) | 142.2 KB | 11/16 05:18 |
 | [`dora-metrics-21`](https://github.com/oocumu/teum-planner/actions/runs/43712976675) | 140.9 KB | 11/15 21:17 |
 | [`dora-metrics-19`](https://github.com/oocumu/teum-planner/actions/runs/43712922686) | 140.9 KB | 11/15 21:16 |
-| [`dora-metrics-17`](https://github.com/oocumu/teum-planner/actions/runs/43712863528) | 140.5 KB | 11/15 21:15 |
 
 같은 내용은 저장소에도 커밋됩니다: [`metrics/latest.json`](metrics/latest.json) · [`metrics/history.json`](metrics/history.json)
 
@@ -358,7 +358,7 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 ```json
 {
-  "generated_at": "2026-12-13T13:53:18.344841+00:00",
+  "generated_at": "2026-12-13T13:54:09.424504+00:00",
   "repository": "oocumu/teum-planner",
   "summary": {
     "deployments": 4,

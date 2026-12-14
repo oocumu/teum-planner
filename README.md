@@ -292,11 +292,11 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 #### 7.3.1 이번 주 지표
 
-> 자동 생성: 2026-12-14 09:26 KST · 이번 주: 2026-12-14 ~ (진행 중) · 지난 주: 2026-12-07 ~ 2026-12-13 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49184958731)
+> 자동 생성: 2026-12-14 14:33 KST · 이번 주: 2026-12-14 ~ (진행 중) · 지난 주: 2026-12-07 ~ 2026-12-13 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49220254472)
 
 | 지표 | 이번 주 (진행 중) | 지난 주 | 최근 8주 | 등급 (최근 8주) |
 |---|---:|---:|---:|:---:|
-| 배포 빈도 | 0회 | 5회 | 주 1.28회 | 🔵 High |
+| 배포 빈도 | 0회 | 5회 | 주 1.27회 | 🔵 High |
 | 변경 리드 타임 | — | 5분 | 3분 | 🟢 Elite |
 | 평균 복구 시간 (MTTR) | — | 13분 | 13분 | 🟢 Elite |
 | 변경 실패율 | — | 16.7% | 10.0% | 🟢 Elite |
@@ -345,10 +345,11 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 매 실행마다 `latest.json`, `history.json`, 그래프 PNG를 아티팩트로 저장합니다 (보관 90일).
 
-- 이번 실행: **`dora-metrics-59`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49184958731)
+- 이번 실행: **`dora-metrics-60`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49220254472)
 
 | 아티팩트 | 크기 | 생성 시각 (KST) |
 |---|---:|---|
+| [`dora-metrics-59`](https://github.com/oocumu/teum-planner/actions/runs/49184958731) | 162.3 KB | 12/14 09:27 |
 | [`dora-metrics-58`](https://github.com/oocumu/teum-planner/actions/runs/49120623222) | 162.5 KB | 12/13 23:20 |
 | [`dora-metrics-57`](https://github.com/oocumu/teum-planner/actions/runs/49120619856) | 162.6 KB | 12/13 23:19 |
 | [`dora-metrics-56`](https://github.com/oocumu/teum-planner/actions/runs/49119386438) | 159.2 KB | 12/13 23:08 |
@@ -356,7 +357,6 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 | [`dora-metrics-54`](https://github.com/oocumu/teum-planner/actions/runs/49119165003) | 147.6 KB | 12/13 23:06 |
 | [`dora-metrics-50`](https://github.com/oocumu/teum-planner/actions/runs/49119114107) | 147.7 KB | 12/13 23:05 |
 | [`dora-metrics-49`](https://github.com/oocumu/teum-planner/actions/runs/49118990868) | 150.8 KB | 12/13 23:04 |
-| [`dora-metrics-47`](https://github.com/oocumu/teum-planner/actions/runs/49118906641) | 150.7 KB | 12/13 23:03 |
 
 같은 내용은 저장소에도 커밋됩니다: [`metrics/latest.json`](metrics/latest.json) · [`metrics/history.json`](metrics/history.json)
 
@@ -364,13 +364,13 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 ```json
 {
-  "generated_at": "2026-12-14T00:26:50.215661+00:00",
+  "generated_at": "2026-12-14T05:33:41.918576+00:00",
   "repository": "oocumu/teum-planner",
   "summary": {
     "deployments": 9,
     "deploy_attempts": 10,
     "failed_deployments": 1,
-    "deployments_per_week": 1.28,
+    "deployments_per_week": 1.27,
     "lead_time_hours": 0.05,
     "lead_time_samples": 45,
     "mttr_hours": 0.21,

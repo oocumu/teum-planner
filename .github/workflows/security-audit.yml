@@ -16,20 +16,20 @@ jobs:
   npm-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-deps
       - run: npm audit --json > audit.json || true
       - id: report
         run: node scripts/audit-report.js audit.json audit-report.md
       - run: cat audit-report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: npm-audit-report
           path: |
             audit.json
             audit-report.md
       - name: 보안 이슈 생성·갱신
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BLOCKING: ${{ steps.report.outputs.blocking }}
         with:
@@ -63,13 +63,13 @@ jobs:
       - if: env.SNYK_TOKEN == ''
         run: echo "::notice::SNYK_TOKEN 시크릿이 없어 Snyk 검사를 건너뜁니다."
       - if: env.SNYK_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - if: env.SNYK_TOKEN != ''
         uses: ./.github/actions/setup-deps
       - if: env.SNYK_TOKEN != ''
         run: npx snyk test --severity-threshold=medium --json-file-output=snyk.json || true
       - if: env.SNYK_TOKEN != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: snyk-report
           path: snyk.json

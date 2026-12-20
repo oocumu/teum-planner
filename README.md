@@ -292,14 +292,14 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 #### 7.3.1 이번 주 지표
 
-> 자동 생성: 2026-12-14 14:33 KST · 이번 주: 2026-12-14 ~ (진행 중) · 지난 주: 2026-12-07 ~ 2026-12-13 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/49220254472)
+> 자동 생성: 2026-12-21 04:14 KST · 이번 주: 2026-12-21 ~ (진행 중) · 지난 주: 2026-12-14 ~ 2026-12-20 · [수집 실행 로그](https://github.com/oocumu/teum-planner/actions/runs/50668135499)
 
 | 지표 | 이번 주 (진행 중) | 지난 주 | 최근 8주 | 등급 (최근 8주) |
 |---|---:|---:|---:|:---:|
-| 배포 빈도 | 0회 | 5회 | 주 1.27회 | 🔵 High |
-| 변경 리드 타임 | — | 5분 | 3분 | 🟢 Elite |
-| 평균 복구 시간 (MTTR) | — | 13분 | 13분 | 🟢 Elite |
-| 변경 실패율 | — | 16.7% | 10.0% | 🟢 Elite |
+| 배포 빈도 | 0회 | 0회 | 주 1.28회 | 🔵 High |
+| 변경 리드 타임 | — | — | 3분 | 🟢 Elite |
+| 평균 복구 시간 (MTTR) | — | 3.6시간 | 1.9시간 | 🔵 High |
+| 변경 실패율 | — | — | 10.0% | 🟢 Elite |
 
 ![DORA 지표 추이](docs/dora/dora-chart.png)
 
@@ -307,14 +307,14 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 | 주 (월요일) | 배포 | 실패 | 리드 타임 | MTTR | 실패율 |
 |---|---:|---:|---:|---:|---:|
-| 2026-12-14 (진행 중) | 0 | 0 | — | — | — |
+| 2026-12-21 (진행 중) | 0 | 0 | — | — | — |
+| 2026-12-14 | 0 | 0 | — | 3.6시간 | — |
 | 2026-12-07 | 5 | 1 | 5분 | 13분 | 16.7% |
 | 2026-11-30 | 0 | 0 | — | — | — |
 | 2026-11-23 | 0 | 0 | — | — | — |
 | 2026-11-16 | 0 | 0 | — | — | — |
 | 2026-11-09 | 4 | 0 | 2분 | — | 0.0% |
 | 2026-11-02 | 0 | 0 | — | — | — |
-| 2026-10-26 | 0 | 0 | — | — | — |
 
 </details>
 
@@ -345,10 +345,11 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 매 실행마다 `latest.json`, `history.json`, 그래프 PNG를 아티팩트로 저장합니다 (보관 90일).
 
-- 이번 실행: **`dora-metrics-60`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/49220254472)
+- 이번 실행: **`dora-metrics-61`** → [실행 페이지에서 다운로드](https://github.com/oocumu/teum-planner/actions/runs/50668135499)
 
 | 아티팩트 | 크기 | 생성 시각 (KST) |
 |---|---:|---|
+| [`dora-metrics-60`](https://github.com/oocumu/teum-planner/actions/runs/49220254472) | 161.8 KB | 12/14 14:33 |
 | [`dora-metrics-59`](https://github.com/oocumu/teum-planner/actions/runs/49184958731) | 162.3 KB | 12/14 09:27 |
 | [`dora-metrics-58`](https://github.com/oocumu/teum-planner/actions/runs/49120623222) | 162.5 KB | 12/13 23:20 |
 | [`dora-metrics-57`](https://github.com/oocumu/teum-planner/actions/runs/49120619856) | 162.6 KB | 12/13 23:19 |
@@ -356,7 +357,6 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 | [`dora-metrics-55`](https://github.com/oocumu/teum-planner/actions/runs/49119324185) | 159.2 KB | 12/13 23:07 |
 | [`dora-metrics-54`](https://github.com/oocumu/teum-planner/actions/runs/49119165003) | 147.6 KB | 12/13 23:06 |
 | [`dora-metrics-50`](https://github.com/oocumu/teum-planner/actions/runs/49119114107) | 147.7 KB | 12/13 23:05 |
-| [`dora-metrics-49`](https://github.com/oocumu/teum-planner/actions/runs/49118990868) | 150.8 KB | 12/13 23:04 |
 
 같은 내용은 저장소에도 커밋됩니다: [`metrics/latest.json`](metrics/latest.json) · [`metrics/history.json`](metrics/history.json)
 
@@ -364,22 +364,22 @@ main 에 push ─▶ CI 워크플로우 (GitHub Pages 배포)       ── 이 �
 
 ```json
 {
-  "generated_at": "2026-12-14T05:33:41.918576+00:00",
+  "generated_at": "2026-12-20T19:14:40.620857+00:00",
   "repository": "oocumu/teum-planner",
   "summary": {
     "deployments": 9,
     "deploy_attempts": 10,
     "failed_deployments": 1,
-    "deployments_per_week": 1.27,
+    "deployments_per_week": 1.28,
     "lead_time_hours": 0.05,
     "lead_time_samples": 45,
-    "mttr_hours": 0.21,
-    "recovery_samples": 1,
+    "mttr_hours": 1.89,
+    "recovery_samples": 2,
     "change_failure_rate": 10.0,
     "grades": {
       "deployments_per_week": "🔵 High",
       "lead_time_hours": "🟢 Elite",
-      "mttr_hours": "🟢 Elite",
+      "mttr_hours": "🔵 High",
       "change_failure_rate": "🟢 Elite"
     }
   }

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-21T00:26:34.370272+00:00",
+  "generated_at": "2026-12-21T00:27:40.839203+00:00",
   "repository": "oocumu/teum-planner",
   "demo": false,
-  "run_url": "https://github.com/oocumu/teum-planner/actions/runs/50700754310",
+  "run_url": "https://github.com/oocumu/teum-planner/actions/runs/50700882547",
   "config": {
     "repo": "oocumu/teum-planner",
     "deploy_workflow": "ci.yml",
@@ -64,7 +64,7 @@
     "mttr": "배포 실패 → 다음 성공 배포까지 걸린 시간 + incident 이슈 생성→종료 시간 (평균)",
     "change_failure_rate": "실패한 배포 실행 수 ÷ 전체 배포 시도 수 (cancelled/skipped 제외)"
   },
-  "run_number": "62",
+  "run_number": "63",
   "dashboard_url": "https://oocumu.github.io/teum-planner/dashboard/",
   "recent_deploys": [
     {
@@ -160,6 +160,13 @@
   ],
   "artifacts": [
     {
+      "name": "dora-metrics-62",
+      "size": 171671,
+      "created": "2026-12-21T00:26:47+00:00",
+      "expired": false,
+      "url": "https://github.com/oocumu/teum-planner/actions/runs/50700754310"
+    },
+    {
       "name": "dora-metrics-61",
       "size": 171284,
       "created": "2026-12-20T19:14:53+00:00",
@@ -207,13 +214,6 @@
       "created": "2026-12-13T14:07:12+00:00",
       "expired": false,
       "url": "https://github.com/oocumu/teum-planner/actions/runs/49119324185"
-    },
-    {
-      "name": "dora-metrics-54",
-      "size": 151192,
-      "created": "2026-12-13T14:06:05+00:00",
-      "expired": false,
-      "url": "https://github.com/oocumu/teum-planner/actions/runs/49119165003"
     }
   ]
 }

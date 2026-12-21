@@ -1,6 +1,6 @@
 # 실험 리포트: onboarding_examples
 
-생성: 2026-12-14 11:58 UTC · 이벤트 1429건 · 사용자 443명
+생성: 2026-12-21 03:36 UTC · 이벤트 1429건 · 사용자 443명
 
 > 데이터 출처: `experiments/simulate-ab.js`가 LLM 페르소나 10명(`experiments/personas.json`)의 행동 모델로 만든 14일치 이벤트입니다. variant 할당과 일정 정리 결과는 실제 앱 코드(`assignVariant`, `parse`, `buildSchedule`)로 계산했습니다.
 
